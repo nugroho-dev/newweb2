@@ -28,8 +28,8 @@ export default function Kontak() {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {contacts.map((c, i) => (
-              <div key={i} className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-teal-400 lift">
+            {contacts.map((c) => (
+              <div key={c.label} className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-teal-400 lift">
                 <div className={`h-12 w-12 rounded-xl bg-gradient-to-br ${c.color} text-white grid place-items-center`}><c.icon className="h-5 w-5"/></div>
                 <div className="mt-4 text-xs font-bold tracking-widest text-slate-500 uppercase">{c.label}</div>
                 <div className="mt-1 font-bold text-slate-900 text-sm leading-snug">{c.value}</div>

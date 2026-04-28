@@ -5,7 +5,10 @@ import { downloads } from "../data/mock";
 
 export default function Unduhan() {
   const [q, setQ] = useState("");
-  const filtered = useMemo(() => downloads.filter(d => d.name.toLowerCase().includes(q.toLowerCase())), [q]);
+  const filtered = useMemo(
+    () => downloads.filter((d) => d.name.toLowerCase().includes(q.toLowerCase())),
+    [q]
+  );
 
   return (
     <>

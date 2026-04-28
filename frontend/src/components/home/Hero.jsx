@@ -3,6 +3,37 @@ import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, ArrowUpRight, ShieldCheck, Award, Sparkles } from "lucide-react";
 import { heroSlides } from "../../data/mock";
 
+const HERO_BADGES = [
+  { id: "iso-9001", icon: Award, color: "text-amber-300", title: "ISO 9001:2015", subtitle: "Sistem Mutu" },
+  { id: "iso-37001", icon: ShieldCheck, color: "text-teal-300", title: "ISO 37001:2016", subtitle: "Anti Penyuapan" },
+  { id: "wbk", icon: ShieldCheck, color: "text-emerald-300", title: "Zona Integritas", subtitle: "Wilayah Bebas Korupsi" }
+];
+
+const APIK_VALUES = [
+  { id: "a", letter: "A", label: "Akuntabel" },
+  { id: "p", letter: "P", label: "Profesional" },
+  { id: "i", letter: "I", label: "Integritas" },
+  { id: "k", letter: "K", label: "Kolaboratif" }
+];
+
+function HeroBadges() {
+  return (
+    <div className="mt-10 flex flex-wrap gap-5 text-white/80">
+      {HERO_BADGES.map((b) => (
+        <div key={b.id} className="flex items-center gap-2 text-xs">
+          <div className="h-9 w-9 rounded-full bg-white/10 border border-white/20 grid place-items-center">
+            <b.icon className={`h-4 w-4 ${b.color}`} />
+          </div>
+          <div>
+            <div className="font-semibold text-white">{b.title}</div>
+            <div className="text-white/60">{b.subtitle}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function Hero() {
   const [idx, setIdx] = useState(0);
   const n = heroSlides.length;
@@ -58,29 +89,8 @@ export default function Hero() {
             </div>
 
             {/* Badges */}
-            <div className="mt-10 flex flex-wrap gap-5 text-white/80">
-              <div className="flex items-center gap-2 text-xs">
-                <div className="h-9 w-9 rounded-full bg-white/10 border border-white/20 grid place-items-center"><Award className="h-4 w-4 text-amber-300"/></div>
-                <div>
-                  <div className="font-semibold text-white">ISO 9001:2015</div>
-                  <div className="text-white/60">Sistem Mutu</div>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 text-xs">
-                <div className="h-9 w-9 rounded-full bg-white/10 border border-white/20 grid place-items-center"><ShieldCheck className="h-4 w-4 text-teal-300"/></div>
-                <div>
-                  <div className="font-semibold text-white">ISO 37001:2016</div>
-                  <div className="text-white/60">Anti Penyuapan</div>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 text-xs">
-                <div className="h-9 w-9 rounded-full bg-white/10 border border-white/20 grid place-items-center"><ShieldCheck className="h-4 w-4 text-emerald-300"/></div>
-                <div>
-                  <div className="font-semibold text-white">Zona Integritas</div>
-                  <div className="text-white/60">Wilayah Bebas Korupsi</div>
-                </div>
-              </div>
-            </div>
+            <HeroBadges />
+            
           </div>
 
           {/* Side info card */}
@@ -89,10 +99,10 @@ export default function Hero() {
               <div className="text-[11px] font-bold tracking-widest text-amber-300">MOTTO KAMI</div>
               <div className="mt-2 text-2xl font-black text-white leading-tight">APIK<br/><span className="text-teal-200">Melayani</span></div>
               <ul className="mt-5 space-y-2 text-sm text-white/85">
-                {[["A","Akuntabel"],["P","Profesional"],["I","Integritas"],["K","Kolaboratif"]].map(([k,v])=>(
-                  <li key={k} className="flex items-center gap-3">
-                    <span className="h-7 w-7 grid place-items-center rounded-md bg-teal-500/20 text-teal-200 font-black">{k}</span>
-                    <span>{v}</span>
+                {APIK_VALUES.map((v) => (
+                  <li key={v.id} className="flex items-center gap-3">
+                    <span className="h-7 w-7 grid place-items-center rounded-md bg-teal-500/20 text-teal-200 font-black">{v.letter}</span>
+                    <span>{v.label}</span>
                   </li>
                 ))}
               </ul>
@@ -109,8 +119,8 @@ export default function Hero() {
 
         {/* Slide dots */}
         <div className="mt-10 flex items-center gap-2">
-          {heroSlides.map((_, i) => (
-            <button key={i} onClick={() => setIdx(i)} aria-label={`Go slide ${i+1}`}
+          {heroSlides.map((s, i) => (
+            <button key={s.id} onClick={() => setIdx(i)} aria-label={`Go slide ${i+1}`}
               className={`h-1.5 rounded-full transition-all ${i === idx ? "w-10 bg-amber-400" : "w-5 bg-white/30 hover:bg-white/50"}`} />
           ))}
         </div>

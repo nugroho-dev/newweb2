@@ -87,8 +87,8 @@ export default function Profil() {
             <p className="mt-2 text-slate-500 max-w-2xl mx-auto">Lima nilai inti yang menjadi pedoman dalam setiap pelayanan kami.</p>
           </div>
           <div className="grid md:grid-cols-3 lg:grid-cols-5 gap-4">
-            {values.map((v, i) => (
-              <div key={i} className="p-6 rounded-2xl bg-gradient-to-br from-slate-50 to-white border border-slate-200 hover:border-teal-400 lift text-center">
+            {values.map((v) => (
+              <div key={v.title} className="p-6 rounded-2xl bg-gradient-to-br from-slate-50 to-white border border-slate-200 hover:border-teal-400 lift text-center">
                 <div className="h-12 w-12 mx-auto rounded-xl bg-teal-50 text-teal-700 grid place-items-center"><v.icon className="h-5 w-5"/></div>
                 <div className="mt-4 font-bold text-slate-900">{v.title}</div>
                 <p className="mt-2 text-xs text-slate-500 leading-relaxed">{v.desc}</p>
@@ -106,8 +106,8 @@ export default function Profil() {
             <h2 className="mt-3 text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">Pimpinan & Pejabat Struktural</h2>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {structure.map((p, i) => (
-              <div key={i} className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-teal-400 lift">
+            {structure.map((p) => (
+              <div key={p.name} className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-teal-400 lift">
                 <div className="text-xs font-bold tracking-widest text-teal-700">{p.name.toUpperCase()}</div>
                 <div className="mt-2 text-lg font-bold text-slate-900">{p.person}</div>
               </div>

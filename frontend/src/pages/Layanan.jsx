@@ -23,11 +23,11 @@ export default function Layanan() {
       <section className="py-12 bg-white">
         <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-5">
           {[
-            {name: "SiCANTIK Cloud", desc: "Aplikasi Cerdas Layanan Perizinan Terpadu", url: "https://sicantik.go.id", color: "from-teal-600 to-emerald-500"},
-            {name: "OSS Indonesia", desc: "Online Single Submission", url: "https://oss.go.id", color: "from-amber-500 to-orange-500"},
-            {name: "MPP Kota Magelang", desc: "Mal Pelayanan Publik", url: "#", color: "from-slate-700 to-slate-900"}
-          ].map((p, i) => (
-            <a key={i} href={p.url} target="_blank" rel="noreferrer" className={`group p-6 rounded-2xl bg-gradient-to-br ${p.color} text-white relative overflow-hidden lift`}>
+            {id: "sicantik", name: "SiCANTIK Cloud", desc: "Aplikasi Cerdas Layanan Perizinan Terpadu", url: "https://sicantik.go.id", color: "from-teal-600 to-emerald-500"},
+            {id: "oss", name: "OSS Indonesia", desc: "Online Single Submission", url: "https://oss.go.id", color: "from-amber-500 to-orange-500"},
+            {id: "mpp", name: "MPP Kota Magelang", desc: "Mal Pelayanan Publik", url: "#", color: "from-slate-700 to-slate-900"}
+          ].map((p) => (
+            <a key={p.id} href={p.url} target="_blank" rel="noreferrer" className={`group p-6 rounded-2xl bg-gradient-to-br ${p.color} text-white relative overflow-hidden lift`}>
               <div className="absolute -top-8 -right-8 w-32 h-32 rounded-full bg-white/10"/>
               <div className="relative">
                 <div className="text-xs font-bold tracking-widest text-white/80">PLATFORM</div>

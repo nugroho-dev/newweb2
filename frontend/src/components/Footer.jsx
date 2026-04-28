@@ -20,9 +20,14 @@ export default function Footer() {
             </div>
             <p className="mt-5 text-sm leading-relaxed text-slate-400">{agency.fullName}. Berkomitmen memberikan pelayanan publik yang akuntabel, profesional, dan berintegritas.</p>
             <div className="mt-5 flex items-center gap-3">
-              {[Facebook, Instagram, Youtube, Twitter].map((I, i) => (
-                <a key={i} href="#" className="h-9 w-9 grid place-items-center rounded-full bg-white/5 hover:bg-teal-600 border border-white/10 text-slate-300 hover:text-white transition-colors">
-                  <I className="h-4 w-4" />
+              {[
+                { id: "fb", Icon: Facebook },
+                { id: "ig", Icon: Instagram },
+                { id: "yt", Icon: Youtube },
+                { id: "tw", Icon: Twitter }
+              ].map(({ id, Icon }) => (
+                <a key={id} href="#" className="h-9 w-9 grid place-items-center rounded-full bg-white/5 hover:bg-teal-600 border border-white/10 text-slate-300 hover:text-white transition-colors">
+                  <Icon className="h-4 w-4" />
                 </a>
               ))}
             </div>

@@ -33,7 +33,7 @@ export default function FAQ() {
 
           <div className="space-y-3">
             {list.map((f, i) => (
-              <div key={i} className={`rounded-2xl border transition-all ${open===i ? "bg-white border-teal-400 shadow-lg shadow-teal-100/60" : "bg-white border-slate-200 hover:border-teal-300"}`}>
+              <div key={f.q} className={`rounded-2xl border transition-all ${open===i ? "bg-white border-teal-400 shadow-lg shadow-teal-100/60" : "bg-white border-slate-200 hover:border-teal-300"}`}>
                 <button onClick={() => setOpen(open===i ? -1 : i)} className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left">
                   <span className="font-bold text-slate-900 text-[15px]">{f.q}</span>
                   <ChevronDown className={`h-5 w-5 text-slate-400 flex-shrink-0 transition-transform ${open===i ? "rotate-180 text-teal-700" : ""}`}/>

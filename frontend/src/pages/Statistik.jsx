@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import * as Icons from "lucide-react";
 import PageHeader from "../components/PageHeader";
 import { stats } from "../data/mock";
@@ -26,7 +27,11 @@ const categoryStats = [
 ];
 
 export default function Statistik() {
-  const maxBar = Math.max(...bars.map(b => b.value));
+  const maxBar = useMemo(() => Math.max(...bars.map((b) => b.value)), []);
+  const totalIzin = useMemo(
+    () => bars.reduce((a, b) => a + b.value, 0).toLocaleString("id-ID"),
+    []
+  );
   return (
     <>
       <PageHeader eyebrow="STATISTIK LAYANAN" title="Data Kinerja & Transparansi" desc="Angka-angka pelayanan DPMPTSP Kota Magelang yang transparan dan terbuka untuk publik."/>
@@ -57,7 +62,7 @@ export default function Statistik() {
                 <div className="text-xs font-bold tracking-widest text-teal-700">IZIN TERBIT 2025</div>
                 <h3 className="mt-1 text-2xl font-black text-slate-900">Penerbitan Izin per Bulan</h3>
               </div>
-              <div className="text-sm text-slate-500">Total: <b className="text-slate-900">{bars.reduce((a,b)=>a+b.value,0).toLocaleString("id-ID")}</b></div>
+              <div className="text-sm text-slate-500">Total: <b className="text-slate-900">{totalIzin}</b></div>
             </div>
             <div className="grid grid-cols-12 gap-2 h-64 items-end">
               {bars.map((b) => (
